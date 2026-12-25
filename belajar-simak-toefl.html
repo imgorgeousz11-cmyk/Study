@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar SIMAK UI dan TOEFL ITP</title>
+<style>
+:root{
+  --red:#B30008; --orange:#F57D44; --yellow:#FEE08E; --cream:#FFF8E0; --kiwi:#C1D653; --green:#769F13;
+  --ink:#3a1410; --soft:#7a4a3f;
+  color-scheme: light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{
+  background:var(--yellow);
+  background-image:radial-gradient(var(--orange) 1.2px, transparent 1.4px);
+  background-size:18px 18px;
+  color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.5;
+}
+.shell{max-width:1120px;margin:0 auto;padding:10px 8px 40px}
+.topbar{background:var(--red);color:var(--cream);border:2px solid var(--ink);border-radius:12px 12px 0 0;padding:8px 12px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.dots{display:flex;gap:5px}
+.dots i{width:11px;height:11px;border-radius:50%;background:var(--yellow);border:1.5px solid var(--ink)}
+.dots i:nth-child(2){background:var(--kiwi)}.dots i:nth-child(3){background:var(--orange)}
+.topbar .sp{flex:1}
+.topbar .tb{background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:8px;padding:2px 10px;font-weight:700;cursor:pointer;font-size:13px}
+.layout{display:flex;background:var(--cream);border:2px solid var(--ink);border-top:0;border-radius:0 0 12px 12px;min-height:82vh;align-items:stretch}
+aside{width:244px;flex-shrink:0;border-right:2px solid var(--ink);background:#fff3cf;padding:10px 8px;overflow-y:auto;max-height:calc(100vh - 20px);position:sticky;top:0;align-self:flex-start}
+body.side-closed aside{display:none}
+.sidehead{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 8px}
+.sidehead .ws{font-family:Georgia,serif;font-style:italic;font-size:19px;color:var(--red)}
+.closeBtn{background:var(--cream);border:2px solid var(--ink);border-radius:8px;padding:2px 8px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--ink)}
+aside button.nav{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font-size:14.5px;padding:7px 10px;border-radius:8px;cursor:pointer;font-family:inherit}
+aside button.nav:hover{background:var(--yellow)}
+aside button.nav.on{background:var(--kiwi);font-weight:700;outline:2px solid var(--ink);outline-offset:-2px}
+aside details{margin:8px 0;border:2px solid var(--ink);border-radius:10px;background:var(--cream);padding:2px 4px}
+aside summary{cursor:pointer;font-weight:700;padding:7px 8px;font-size:14.5px;border-radius:7px;margin:2px}
+aside details.simak summary{background:var(--orange)}
+aside details.toefl summary{background:var(--green);color:var(--cream)}
+aside .lbl{font-size:12.5px;color:var(--soft);padding:10px 10px 2px}
+#openMenu{display:none;position:fixed;left:6px;top:50%;transform:translateY(-50%);z-index:20;background:var(--red);color:var(--cream);border:2px solid var(--ink);border-radius:0 10px 10px 0;padding:14px 8px;font-weight:700;cursor:pointer;writing-mode:vertical-rl;box-shadow:3px 3px 0 var(--ink);font-family:inherit}
+body.side-closed #openMenu{display:block}
+main{flex:1;min-width:0;padding:20px 18px 50px}
+h1{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:34px;line-height:1.15;color:var(--red);margin-bottom:4px}
+h2{font-family:Georgia,serif;font-style:italic;font-size:21px;color:var(--red);margin:20px 0 8px}
+.m{color:var(--soft);font-size:14px}
+.crumb{font-size:13px;color:var(--soft);margin-bottom:2px}
+.banner{background:#ffb9a8;border:2px solid var(--ink);border-radius:8px;padding:8px 12px;font-size:14px;margin-bottom:12px}
+.win{min-width:0;border:2px solid var(--ink);border-radius:10px;background:#fff;margin:14px 0;overflow:hidden;box-shadow:3px 3px 0 var(--ink)}
+.win .bar{background:var(--green);color:var(--cream);font-weight:700;font-size:14px;padding:5px 10px;border-bottom:2px solid var(--ink)}
+.win.red .bar{background:var(--red)}.win.orange .bar{background:var(--orange);color:var(--ink)}.win.kiwi .bar{background:var(--kiwi);color:var(--ink)}.win.yellow .bar{background:var(--yellow);color:var(--ink)}
+.win .body{padding:14px}
+.win p+p{margin-top:8px}
+.big{font-family:Georgia,serif;font-size:42px;font-weight:700;color:var(--red);line-height:1}
+.plant{display:flex;align-items:center;gap:12px}.plant .em{font-size:50px;line-height:1}
+.days{display:flex;gap:5px;margin-top:12px}
+.days span{flex:1;display:flex;flex-direction:column;align-items:center;font-size:22px;line-height:1.1;padding:7px 0 5px;border:2px solid var(--ink);border-radius:12px;background:var(--cream)}
+.days small{font-size:11px;font-weight:700;color:var(--soft)}
+.days span.d{background:var(--kiwi)}.days span.now{background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}.days span.f{opacity:.55;border-style:dashed}
+.hint{background:var(--yellow);border:2px dashed var(--ink);border-radius:10px;padding:8px 12px;font-size:14px;margin-top:12px}
+.grp{font-weight:700;margin:10px 0 2px;color:var(--red)}
+.todo{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1.5px dashed var(--orange)}
+.todo:last-child{border-bottom:0}
+.todo input{appearance:none;-webkit-appearance:none;width:30px;height:30px;flex:none;border:2px solid var(--ink);border-radius:50%;background:#fff;display:grid;place-items:center;cursor:pointer;margin:0}
+.todo input:checked{background:var(--kiwi)}
+.todo input:checked::after{content:attr(data-e);font-size:18px;line-height:1;animation:pop .35s ease-out}
+.todo input:disabled{cursor:default}
+.todo input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.todo.done label{text-decoration:line-through;color:var(--soft)}
+.todo label{flex:1}
+@keyframes pop{0%{transform:scale(.2) rotate(-30deg)}70%{transform:scale(1.35) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.todo input:checked::after{animation:none}}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:99px;border:1.5px solid var(--ink);margin-left:6px;background:var(--cream);white-space:nowrap}
+.g{background:var(--kiwi)}.y{background:var(--yellow)}.o{background:var(--orange)}.r{background:#ffb9a8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two .win{margin:0}
+.btn{display:inline-block;background:var(--red);color:var(--cream);border:2px solid var(--ink);border-radius:10px;padding:9px 16px;font-weight:700;font-size:14.5px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);margin-top:8px;margin-right:6px;font-family:inherit}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn.alt{background:var(--yellow);color:var(--ink)}.btn.sm{padding:5px 11px;font-size:13px;box-shadow:2px 2px 0 var(--ink);margin:0}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn:focus-visible,button.nav:focus-visible,summary:focus-visible,.opt:focus-visible,.w:focus-visible,.lv:focus-visible,.closeBtn:focus-visible,#openMenu:focus-visible,.pal:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.pbar{height:14px;border:2px solid var(--ink);border-radius:99px;background:var(--cream);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--green)}.pbar i.o{background:var(--orange)}
+.prow{margin:10px 0}.prow .l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:3px;gap:8px}
+.list .item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1.5px dashed var(--orange);flex-wrap:wrap}
+.list .item:last-child{border-bottom:0}
+.list .nm{flex:1;min-width:160px}
+.empty{border:2px dashed var(--orange);border-radius:10px;padding:16px;text-align:center;color:var(--soft);background:var(--cream)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:6px 8px;border-bottom:2px solid var(--ink);background:var(--yellow);white-space:nowrap}
+td{padding:8px;border-bottom:1.5px dashed var(--orange);vertical-align:top}
+.ts{overflow-x:auto}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--ink);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:15px;margin-bottom:7px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);font-family:inherit}
+.opt:hover:not([disabled]){background:var(--yellow)}
+.opt.good{background:var(--kiwi)}.opt.bad{background:#ffb9a8}.opt.sel{background:var(--yellow);outline:2px solid var(--ink)}
+.opt[disabled]{cursor:default}
+.qtext{font-size:17px;margin-bottom:10px;white-space:pre-wrap}
+.ctx{background:var(--cream);border:2px solid var(--ink);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:15.5px;white-space:pre-wrap}
+.fb{background:var(--yellow);border:2px dashed var(--ink);border-radius:10px;padding:10px 12px;font-size:14.5px;margin-top:8px}
+.fb ol{margin:6px 0 0 20px}.fb li{margin:3px 0}
+.article{font-size:17px;line-height:1.95}
+.w{cursor:pointer;border:0;border-bottom:2px dotted var(--orange);background:none;font:inherit;color:inherit;padding:0}
+.w.saved{background:var(--yellow)}
+.pop{margin-top:10px;background:var(--yellow);border:2px solid var(--ink);border-radius:10px;padding:10px 12px;box-shadow:3px 3px 0 var(--ink)}
+.lvls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lv{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:2px 2px 0 var(--ink);color:var(--ink);font:inherit}
+.lv b{font-family:Georgia,serif;font-size:24px;color:var(--red)}
+.lv small{font-size:11.5px;color:var(--soft)}
+.lv.on{background:var(--kiwi)}.lv.lock{opacity:.6;border-style:dashed}
+input[type=text],input[type=number],select,textarea{width:100%;border:2px solid var(--ink);border-radius:10px;padding:9px 12px;font-size:15px;background:#fff;color:var(--ink);font-family:inherit}
+.timer{position:sticky;top:0;z-index:3;background:var(--red);color:var(--cream);border:2px solid var(--ink);border-radius:10px;padding:6px 12px;display:flex;justify-content:space-between;font-weight:700;margin-bottom:10px}
+.palette{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pal{width:34px;height:34px;border:2px solid var(--ink);border-radius:8px;background:#fff;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}
+.pal.done{background:var(--kiwi)}.pal.cur{outline:3px solid var(--red)}
+.loading{display:flex;align-items:center;gap:10px;padding:14px;color:var(--soft)}
+.loading i{width:16px;height:16px;border:3px solid var(--orange);border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.loading i{animation:none}}
+svg{width:100%;height:auto;display:block;margin:8px 0}
+svg text{font-family:Georgia,serif;font-size:15px;fill:var(--ink)}
+svg .axis{stroke:var(--ink);stroke-width:2.5}svg .arc{fill:none;stroke:var(--red);stroke-width:3}
+svg .dot{fill:var(--red);stroke:var(--ink);stroke-width:2}svg .zero{fill:var(--kiwi);stroke:var(--ink);stroke-width:2}
+.steps li{list-style:none;display:none;padding:9px 12px;border:2px solid var(--ink);border-radius:10px;background:#fff;margin-bottom:8px}
+.steps li.show{display:block}.steps .why{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.formula{background:var(--yellow);border:2px dashed var(--ink);border-radius:10px;padding:8px 14px}
+.formula .row{display:flex;gap:10px;padding:7px 0;border-bottom:1.5px dashed var(--orange);flex-wrap:wrap}
+.formula .row:last-child{border-bottom:0}.formula .when{font-weight:700;min-width:130px}
+@media (max-width:700px){
+  aside{width:148px;padding:8px 5px}
+  .sidehead{padding:2px 2px 6px;flex-wrap:wrap;gap:4px}
+  .sidehead .ws{font-size:15px}
+  .closeBtn{padding:2px 6px;font-size:12px}
+  aside summary{font-size:13.5px;padding:6px}
+  aside button.nav{font-size:13px;padding:6px}
+  aside .lbl{font-size:12px}
+  main{padding:12px 8px 40px}
+  h1{font-size:25px}
+  h2{font-size:19px}
+  .two{grid-template-columns:1fr}
+  .big{font-size:32px}.plant .em{font-size:38px}
+  .days{gap:3px}.days span{font-size:17px;padding:5px 0 3px;border-radius:9px}.days small{font-size:10px}
+  .lvls{gap:5px}.lv b{font-size:18px}.lv small{font-size:10px}
+  .win .body{padding:10px}
+  .article{font-size:16px}
+  .opt{font-size:14.5px}
+  .btn{padding:8px 12px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar"><div class="dots"><i></i><i></i><i></i></div><span>belajar-simak-toefl.exe</span><span class="sp"></span><span id="saveState" class="m" style="color:var(--cream)"></span></div>
+  <div class="layout">
+    <aside id="side" aria-label="Menu utama"></aside>
+    <main id="view" tabindex="-1"></main>
+  </div>
+</div>
+<button id="openMenu" aria-label="Buka menu">Buka menu</button>
+
+<script>
+'use strict';
+/* =========================================================
+   UTIL
+   ========================================================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dstr(new Date());
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* =========================================================
+   STORAGE  (window.storage di Claude, localStorage kalau dibuka sendiri)
+   ========================================================= */
+const Store={
+  mem:{},
+  async get(k){
+    if(window.storage){
+      try{const r=await window.storage.get(k,false);return JSON.parse(r.value)}
+      catch(e){ if(e&&e.code==='read_failed')throw e; return null }
+    }
+    try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return this.mem[k]||null}
+  },
+  async set(k,v){
+    const s=JSON.stringify(v);
+    if(window.storage){try{const r=await window.storage.set(k,s,false);return !!r}catch(e){console.error(e);return false}}
+    try{localStorage.setItem(k,s);return true}catch(e){this.mem[k]=v;return false}
+  }
+};
+let S, CACHE, canSave=true, loadFailed=false;
+const DEF=()=>({start:today(),sidebar:true,days:{},daily:{},bab:{},hidden:{},errors:[],vocab:[],bank:[],
+  reads:{SIMAK:{A1:{n:0,sc:[]},A2:{n:0,sc:[]},B1:{n:0,sc:[]},B2:{n:0,sc:[]}},TOEFL:{n:0,sc:[]}},
+  tense:{},stats:{structure:[0,0],reading:[0,0],listening:[0,0]},weekly:{},tryout:{},art:{}});
+let st1,st2;
+function save(){ if(!canSave)return; clearTimeout(st1); st1=setTimeout(async()=>{const ok=await Store.set('bsu-state',S);$('#saveState').textContent=ok?'tersimpan':'gagal menyimpan'},300) }
+function saveCache(){ if(!canSave)return; clearTimeout(st2); st2=setTimeout(()=>Store.set('bsu-cache',CACHE),500) }
+
+/* =========================================================
+   DATA (nama topik dan soal bawaan yang sudah kuhitung ulang)
+   ========================================================= */
+const SUBJ={
+  matdas:{name:'Matematika Dasar',space:'SIMAK',sec:null,babs:['Bilangan bulat','Urutan operasi hitung','Pecahan','Desimal dan persen','Persen naik dan turun','Perbandingan dan proporsi','Pangkat dan akar','Bentuk aljabar','Memfaktorkan','Persamaan sederhana','PLSV dan PTLSV','Nilai mutlak','Garis lurus','SPLDV dan SPLTV','Fungsi','Persamaan kuadrat','Eksponen dan logaritma','Barisan dan deret','Trigonometri','Matriks','Limit dan turunan','Statistika','Peluang']},
+  kuan:{name:'Kuantitatif',space:'SIMAK',babs:['Bilangan dan soal cerita','Desimal dan persen','Pangkat, akar, FPB, KPK','Perbandingan dan skala','Aritmetika sosial','Rata-rata','Geometri']},
+  ing:{name:'Bahasa Inggris',space:'SIMAK',babs:['Simple present','Simple past','Present progressive','Present perfect','Conjunction','Preposition','Pronouns','Active dan passive voice','Conditional','Gerund dan infinitive','Relative clause','Phrase','Reading']},
+  ind:{name:'Bahasa Indonesia',space:'SIMAK',babs:['Huruf kapital','Tanda baca','Penulisan kata','Singkatan, angka, serapan','Kata baku dan diksi','Kalimat dan kalimat efektif','Sinonim, antonim, hiponim','Makna kata','Isi bacaan']},
+  verb:{name:'Verbal dan Logika',space:'SIMAK',babs:['Sinonim dan antonim','Analogi','Silogisme','Logika: urutan dan posisi','Penalaran deduktif','Bacaan pendek']},
+  tense:{name:'8 tense tambahan',space:'TOEFL',sec:'structure',babs:['Past progressive','Present perfect progressive','Past perfect','Past perfect progressive','Simple future dan be going to','Future progressive','Future perfect','Future perfect progressive']},
+  tgram:{name:'Grammar dan error identification',space:'TOEFL',sec:'structure',babs:['Passive voice','Conditional','Relative clause','Subject-verb agreement','Parallel structure','Word form','Comparison','Articles dan determiners','Reduced clauses','Inverted sentences']},
+  treading:{name:'Strategi Reading',space:'TOEFL',sec:'reading',babs:['Main idea','Detail','Inference','Vocabulary in context','Reference','Paraphrase']}
+};
+const SIMAK_KEYS=['matdas','kuan','ing','ind','verb'];
+const DAYNAME=['Kenalan','Latihan','Campur'];
+const FRUIT=['🍓','🍊','🍋','🥝','🍒','🍑','🍇'];
+const LV={
+ A1:{w:'sekitar 50 kata',wc:50,ci:'Kalimat sangat pendek, present tense, kosakata sehari-hari'},
+ A2:{w:'sekitar 100 kata',wc:100,ci:'Cerita pendek, past tense, kalimat sambung sederhana'},
+ B1:{w:'sekitar 180 kata',wc:180,ci:'Berbagai tense, opini dan alasan, kata penghubung'},
+ B2:{w:'sekitar 300 kata',wc:300,ci:'Teks akademik dan berita seperti SIMAK, kalimat kompleks, soal inference'}
+};
+const LVK=['A1','A2','B1','B2'];
+const TOPICS=['sleep and memory','city life','the history of coffee','renewable energy','learning languages','how bridges work','healthy habits','the ocean','public libraries','why people travel','recycling','the invention of the bicycle','volunteering','urban gardens','how vaccines work'];
+
+const mk=(id,subj,bab,q,o,a,s)=>({id,subj,bab,q,opts:o,a,steps:s,src:'bawaan',space:'SIMAK'});
+const STARTER=[
+ mk('pl1','matdas','PLSV dan PTLSV','Jika 3(2x − 5) = 4x + 7, maka nilai x adalah ...',['8','9','10','11','12'],3,['Kalikan 3 ke dalam kurung: 6x − 15 = 4x + 7.','Kurangi kedua ruas dengan 4x: 2x − 15 = 7.','Tambah 15 di kedua ruas: 2x = 22.','Bagi 2: x = 11.','Cek: ruas kiri 3(22 − 5) = 51, ruas kanan 44 + 7 = 51. Sama, jadi benar.']),
+ mk('pl2','matdas','PLSV dan PTLSV','Penyelesaian dari (x + 1)/2 − (x − 2)/3 = 2 adalah ...',['3','4','5','6','7'],2,['KPK penyebut 2 dan 3 adalah 6. Kalikan semua suku dengan 6, termasuk angka 2 di kanan: 3(x + 1) − 2(x − 2) = 12.','Buka kurung (perhatikan −2 × −2 = +4): 3x + 3 − 2x + 4 = 12.','Gabung suku sejenis: x + 7 = 12.','Kurangi 7: x = 5.','Cek: 6/2 − 3/3 = 3 − 1 = 2. Benar.']),
+ mk('pl3','matdas','PLSV dan PTLSV','Umur ayah 4 kali umur anaknya. Enam tahun lagi, umur ayah menjadi 3 kali umur anaknya. Umur anak sekarang adalah ... tahun.',['8','10','12','14','16'],2,['Misal umur anak a, maka umur ayah 4a.','Enam tahun lagi: ayah 4a + 6, anak a + 6. Syaratnya 4a + 6 = 3(a + 6).','Buka kurung: 4a + 6 = 3a + 18, jadi a = 12.','Cek: sekarang anak 12 dan ayah 48. Enam tahun lagi 18 dan 54, dan 54 = 3 × 18. Benar.']),
+ mk('pl4','matdas','PLSV dan PTLSV','Jumlah tiga bilangan genap berurutan adalah 78. Bilangan terbesarnya adalah ...',['24','26','28','30','32'],2,['Bilangan genap berurutan selisihnya 2. Misal yang terkecil n: n, n + 2, n + 4.','Jumlahnya 3n + 6 = 78, jadi 3n = 72 dan n = 24.','Soal menanyakan yang terbesar: n + 4 = 28.','Cek: 24 + 26 + 28 = 78. Benar.']),
+ mk('pl5','matdas','PLSV dan PTLSV','Jika (2x + 1)/(x − 3) = 3, maka x = ...',['4','6','8','10','12'],3,['Penyebut tidak boleh nol, jadi x ≠ 3 (catat dulu).','Kalikan kedua ruas dengan (x − 3): 2x + 1 = 3(x − 3) = 3x − 9.','Pindahkan: 1 + 9 = 3x − 2x, jadi x = 10.','Cek: x = 10 bukan 3. (20 + 1)/(10 − 3) = 21/7 = 3. Benar.']),
+ mk('nm1','matdas','Nilai mutlak','Jumlah semua penyelesaian |2x − 3| = 7 adalah ...',['−3','−2','0','3','5'],3,['|A| = 7 berarti A = 7 atau A = −7.','2x − 3 = 7 memberi x = 5.','2x − 3 = −7 memberi x = −2.','Jumlah penyelesaian: 5 + (−2) = 3.','Cek: |10 − 3| = 7 dan |−4 − 3| = 7. Keduanya benar.']),
+ mk('nm2','matdas','Nilai mutlak','Banyak bilangan bulat x yang memenuhi |x − 4| < 3 adalah ...',['3','4','5','6','7'],2,['|A| < 3 berarti −3 < A < 3.','Dengan A = x − 4: −3 < x − 4 < 3. Tambah 4 ke ketiga bagian: 1 < x < 7.','Tanda "<" artinya 1 dan 7 tidak ikut. Bilangan bulatnya 2, 3, 4, 5, 6, ada 5.','Jebakan umum: ikut menghitung 1 dan 7 lalu menjawab 7.']),
+ mk('nm3','matdas','Nilai mutlak','Himpunan penyelesaian |3x + 2| ≥ 8 adalah ...',['−10/3 ≤ x ≤ 2','x ≤ −10/3 atau x ≥ 2','x ≤ −2 atau x ≥ 10/3','−2 ≤ x ≤ 10/3','x ≤ −2 atau x ≥ 2'],1,['|A| ≥ 8 berarti A ≥ 8 atau A ≤ −8 (dua daerah).','3x + 2 ≥ 8 memberi 3x ≥ 6, jadi x ≥ 2.','3x + 2 ≤ −8 memberi 3x ≤ −10, jadi x ≤ −10/3.','Gabungannya: x ≤ −10/3 atau x ≥ 2.']),
+ mk('nm4','matdas','Nilai mutlak','Penyelesaian |x − 2| = 2x − 1 adalah ...',['−1','1','−1 dan 1','1/2','tidak ada'],1,['Ruas kanan harus ≥ 0 karena nilai mutlak tidak negatif: 2x − 1 ≥ 0, jadi x ≥ 1/2.','Kasus x − 2 = 2x − 1 memberi x = −1. Tidak memenuhi syarat x ≥ 1/2, jadi ditolak.','Kasus x − 2 = −(2x − 1) memberi 3x = 3, x = 1. Memenuhi syarat.','Cek x = 1: |1 − 2| = 1 dan 2(1) − 1 = 1. Benar. Pilihan "−1 dan 1" adalah jebakan karena lupa mengecek syarat.']),
+ mk('nm5','matdas','Nilai mutlak','Nilai x yang memenuhi |x − 5| = |x + 3| adalah ...',['−1','0','1','2','4'],2,['Dua nilai mutlak sama berarti isinya sama atau berlawanan tanda.','Kasus x − 5 = x + 3 memberi −5 = 3, mustahil.','Kasus x − 5 = −(x + 3) memberi 2x = 2, jadi x = 1.','Cek: |1 − 5| = 4 dan |1 + 3| = 4. Benar.'])
+];
+const MATERI_STATIC={
+ 'matdas|Nilai mutlak':{
+  inti:'Nilai mutlak adalah jarak sebuah bilangan dari nol. Karena jarak, hasilnya tidak pernah negatif. Di SIMAK, nilai mutlak sering muncul bersama persamaan atau pertidaksamaan.',
+  konsep:'Tulisannya |A|. Contohnya |5| = 5 dan |−5| = 5, karena 5 dan −5 sama-sama berjarak 5 dari nol. Inilah kenapa |A| = 7 punya dua jawaban: ada dua titik yang berjarak 7 dari nol, yaitu 7 dan −7, jadi A = 7 atau A = −7.',
+  svg:'<svg viewBox="0 0 400 110" role="img" aria-label="Garis bilangan: −7 dan 7 sama-sama berjarak 7 dari nol"><line class="axis" x1="20" y1="75" x2="380" y2="75"/><path class="arc" d="M200 75 Q130 18 60 75"/><path class="arc" d="M200 75 Q270 18 340 75"/><circle class="dot" cx="60" cy="75" r="7"/><circle class="zero" cx="200" cy="75" r="7"/><circle class="dot" cx="340" cy="75" r="7"/><text x="60" y="101" text-anchor="middle">−7</text><text x="200" y="101" text-anchor="middle">0</text><text x="340" y="101" text-anchor="middle">7</text><text x="130" y="30" text-anchor="middle">jarak 7</text><text x="270" y="30" text-anchor="middle">jarak 7</text></svg>',
+  rumus:[{w:'|A| = k',t:'A = k atau A = −k'},{w:'|A| < k',t:'−k < A < k (satu daerah)'},{w:'|A| > k',t:'A < −k atau A > k (dua daerah)'},{w:'|A| = |B|',t:'A = B atau A = −B'},{w:'|A| = B',t:'syarat dulu: B ≥ 0'}],
+  rumusNote:'Dengan k > 0. "Lebih kecil" berarti jaraknya dekat ke nol, jadi satu daerah di tengah. "Lebih besar" berarti jauh dari nol, jadi dua daerah di kedua sisi.',
+  contoh:{soal:'Tentukan penyelesaian |3x − 1| < 8.',steps:[
+    {t:'Ini bentuk |A| < k, jadi ubah menjadi −8 < 3x − 1 < 8.',why:'"Lebih kecil dari 8" berarti jaraknya dekat ke nol, jadi di antara −8 dan 8.'},
+    {t:'Tambah 1 ke ketiga bagian: −7 < 3x < 9.',why:'Apa pun yang kamu lakukan, lakukan ke semua bagian supaya tetap seimbang.'},
+    {t:'Bagi 3: −7/3 < x < 3.',why:'3 positif, jadi tanda pertidaksamaan tidak berubah.'},
+    {t:'Cek: x = 0 memberi |−1| = 1 < 8, benar. x = 3 memberi |8| = 8, tidak kurang dari 8, jadi 3 memang tidak ikut.',why:'Mengecek titik batas membuktikan tandanya sudah tepat.'}]},
+  jebakan:['Lupa syarat. Pada |x − 2| = 2x − 1, ruas kanan harus ≥ 0. Hasil x = −1 muncul dari hitungan tapi harus ditolak.','Tertukar "atau" dan "dan". Tanda < menghasilkan satu daerah, tanda > menghasilkan dua daerah yang dipisah kata "atau".','Tanda tidak dibalik. Kalau mengalikan atau membagi dengan bilangan negatif, tanda pertidaksamaan harus berbalik.'],
+  cek:[{q:'Nilai dari |−9| + |4| adalah ...',o:['5','13','−5','−13'],a:1,fb:'Jarak −9 dari nol adalah 9 dan jarak 4 dari nol adalah 4, jadi 9 + 4 = 13.'},
+       {q:'Penyelesaian |x + 1| = 5 adalah ...',o:['x = 4 saja','x = −6 saja','x = 4 atau x = −6','x = 5 atau x = −5'],a:2,fb:'x + 1 = 5 memberi x = 4, dan x + 1 = −5 memberi x = −6. Dua-duanya dipakai.'},
+       {q:'Himpunan penyelesaian |x − 3| ≥ 2 adalah ...',o:['1 ≤ x ≤ 5','x ≤ 1 atau x ≥ 5','x ≤ −1 atau x ≥ 5','1 < x < 5'],a:1,fb:'Tandanya "lebih besar", jadi dua daerah: x − 3 ≥ 2 memberi x ≥ 5, dan x − 3 ≤ −2 memberi x ≤ 1.'}]
+ }
+};
+const FALLBACK_ART={
+ A1:{title:'The Cat',text:'Rina has a small cat. The cat is white. Every morning, Rina gives the cat some milk. The cat is happy.',gloss:[{w:'cat',arti:'kucing',pos:'n',contoh:'I have a cat.'},{w:'milk',arti:'susu',pos:'n',contoh:'I drink milk.'},{w:'happy',arti:'senang',pos:'adj',contoh:'She is happy.'}]},
+ A2:{title:'A Day at the Market',text:'Last Sunday, Budi went to the market with his mother. They bought some fruit and vegetables. Budi carried the bags because his mother was tired. After that, they had lunch at a small restaurant.',gloss:[{w:'carried',arti:'membawa',pos:'v',contoh:'He carried a box.'},{w:'tired',arti:'lelah',pos:'adj',contoh:'I am tired.'}]},
+ B1:{title:'Sleep and Study',text:'Many students think that studying late at night helps them remember more. However, research suggests that enough sleep is often more useful than extra hours of study. If you rest well, your brain can store new information more easily.',gloss:[{w:'research',arti:'penelitian',pos:'n',contoh:'The research is new.'},{w:'suggests',arti:'menunjukkan',pos:'v',contoh:'The data suggests a trend.'}]},
+ B2:{title:'Work and Boundaries',text:'Although remote work offers flexibility, it has also blurred the boundary between professional and personal life. Employees who once left their problems at the office now find them following them home, which raises questions about how companies should protect workers\u2019 well-being.',gloss:[{w:'blurred',arti:'mengaburkan',pos:'v',contoh:'Rain blurred the view.'},{w:'boundary',arti:'batas',pos:'n',contoh:'A clear boundary helps.'}]}
+};
+
+/* =========================================================
+   AI (hanya jalan di Claude; di luar itu fitur lain tetap jalan)
+   ========================================================= */
+function parseJSON(t){
+  t=String(t).replace(/```json|```/g,'').trim();
+  const a=t.search(/[\[{]/); if(a<0)throw new Error('format');
+  const open=t[a], close=open==='['?']':'}'; const b=t.lastIndexOf(close);
+  if(b<a)throw new Error('terpotong');
+  return JSON.parse(t.slice(a,b+1));
+}
+async function ai(system,content,json=true){
+  const msg=typeof content==='string'?content:content;
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:1000,system,messages:[{role:'user',content:msg}]})});
+  if(!r.ok)throw new Error('AI '+r.status);
+  const d=await r.json();
+  const text=(d.content||[]).map(i=>i.type==='text'?i.text:'').join('');
+  return json?parseJSON(text):text.trim();
+}
+const AIERR='Fitur AI tidak tersedia atau gagal. Fitur ini hanya jalan kalau web dibuka di Claude. Coba lagi sebentar lagi.';
+const SYS_JSON='Kamu pembuat materi dan soal ujian yang teliti. Balas HANYA dengan JSON valid tanpa teks lain dan tanpa markdown. Ringkas, bahasa Indonesia kecuali soal yang memang berbahasa Inggris.';
+
+/* =========================================================
+   LOGIKA BELAJAR
+   ========================================================= */
+function markStudy(){const d=today();if(!S.days[d]){S.days[d]=true;save()}}
+function flag(k){markStudy();const d=today();S.daily[d]=S.daily[d]||{};S.daily[d][k]=true;save()}
+const dflag=k=>!!(S.daily[today()]&&S.daily[today()][k]);
+function streakCount(){let n=0;const d=new Date();if(!S.days[dstr(d)])d.setDate(d.getDate()-1);while(S.days[dstr(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function bestStreak(){const ks=Object.keys(S.days).sort();let best=0,run=0,prev=null;for(const k of ks){const d=new Date(k+'T00:00:00');if(prev&&Math.round((d-prev)/86400000)===1)run++;else run=1;best=Math.max(best,run);prev=d}return best}
+function plantFor(n){return n>=14?'🍓':n>=7?'🌸':n>=3?'🌿':'🌱'}
+const babKey=(s,b)=>s+'|'+b;
+const babDone=(s,b)=>!!(S.bab[babKey(s,b)]&&S.bab[babKey(s,b)].done);
+function setBabDone(s,b){S.bab[babKey(s,b)]=Object.assign(S.bab[babKey(s,b)]||{},{done:true});save()}
+function subjPct(k){const b=SUBJ[k].babs;return Math.round(100*b.filter(x=>babDone(k,x)).length/b.length)}
+function simakPct(){return Math.round(SIMAK_KEYS.reduce((a,k)=>a+subjPct(k),0)/SIMAK_KEYS.length)}
+const tenseDays=t=>S.tense[t]||0;
+const tensesDone=()=>SUBJ.tense.babs.reduce((a,t)=>a+tenseDays(t),0);
+function currentTense(){for(const t of SUBJ.tense.babs){if(tenseDays(t)<3)return {t,day:tenseDays(t)+1}}return null}
+function toeflPct(){const a=tensesDone()/24, rd=Math.min(S.reads.TOEFL.n,10)/10, to=Object.values(S.tryout).filter(Boolean).length/3;return Math.round(100*(0.6*a+0.2*rd+0.2*to))}
+const SECRANGE={listening:[31,68],structure:[31,68],reading:[31,67]};
+function readiness(sec){const [a,c]=S.stats[sec];if(a<5)return null;const acc=c/a,[lo,hi]=SECRANGE[sec];const est=lo+acc*(hi-lo);return {est:Math.round(est),pct:Math.round(clamp((est-31)/(55-31)*100,0,100)),n:a}}
+function unlocked(lv){const i=LVK.indexOf(lv);if(i===0)return true;const r=S.reads.SIMAK;if(r[lv].open)return true;const p=r[LVK[i-1]];return p.n>=10&&avg(p.sc)>=70}
+const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
+function curLevel(){for(const l of LVK){if(unlocked(l)&&S.reads.SIMAK[l].n<10)return l}return 'B2'}
+const bankFor=(s,b)=>STARTER.concat(S.bank).filter(q=>q.subj===s&&q.bab===b&&!S.hidden[q.id]);
+function addError(q){if(!S.errors.some(e=>e.q.id===q.id)){S.errors.push({q,space:q.space||'SIMAK',t:today()})}}
+function findSubj(key){return SUBJ[key]}
+
+/* =========================================================
+   GENERATOR SOAL / MATERI
+   ========================================================= */
+function stylePrompt(subj,bab,n,mode){
+  const S_=SUBJ[subj];
+  if(subj==='matdas'||subj==='kuan')return `Buat ${n} soal pilihan ganda matematika gaya SIMAK UI untuk topik "${bab}" (${S_.name}). Boleh menggabungkan konsep atau memakai konteks cerita, tetapi harus punya satu jawaban pasti. Kerjakan tiap soal dulu dan pastikan kunci benar. 5 pilihan.`;
+  if(subj==='ing')return `Buat ${n} soal pilihan ganda Bahasa Inggris gaya SIMAK UI untuk topik "${bab}" (grammar, kosakata dalam konteks, atau melengkapi kalimat). Soal dan pilihan dalam bahasa Inggris, satu jawaban pasti. 5 pilihan.`;
+  if(subj==='ind')return `Buat ${n} soal pilihan ganda Bahasa Indonesia gaya SIMAK UI untuk topik "${bab}" (sesuai EYD/PUEBI dan KBBI). Satu jawaban pasti. 5 pilihan.`;
+  if(subj==='verb')return `Buat ${n} soal pilihan ganda gaya Penalaran Verbal dan Logika SIMAK UI untuk topik "${bab}". Untuk logika, pastikan kesimpulan benar-benar mengikuti premis. Satu jawaban pasti. 5 pilihan.`;
+  if(subj==='tense'||subj==='tgram'){
+    const m=mode==='Latihan'?'campuran soal melengkapi kalimat (structure) dan soal mencari bagian yang salah (written expression)':mode==='Campur'?'campuran dengan tense lain yang sudah dipelajari, termasuk written expression':'soal melengkapi kalimat yang sederhana untuk mengenal pola';
+    return `Buat ${n} soal gaya TOEFL ITP Structure and Written Expression untuk topik "${bab}": ${m}. Untuk soal written expression, tulis kalimat dengan empat bagian bertanda (A) (B) (C) (D) dan pilihan berisi keempat bagian itu; kamu bisa menulis pertanyaan "Pilih bagian yang salah." Satu jawaban pasti. 4 pilihan.`;
+  }
+  return '';
+}
+const FORMATQ='Format: [{"q":"teks soal","o":["pilihan",...],"a":indeksJawabanBenarMulaiDari0,"s":["langkah singkat beserta alasannya", ... maksimal 5, langkah terakhir berisi pengecekan]}]';
+function finalizeQ(r,meta){
+  if(!r||typeof r.q!=='string'||!Array.isArray(r.o)||r.o.length<4||!Number.isInteger(r.a)||r.a<0||r.a>=r.o.length)return null;
+  let o=r.o.map(String),correct=o[r.a];
+  if(!o.every(x=>x.length<=12)){o=shuffle(o)}
+  return Object.assign({id:'ai-'+uid(),q:r.q,opts:o,a:o.indexOf(correct),steps:Array.isArray(r.s)?r.s.map(String):[String(r.s||'')],src:'ai'},meta);
+}
+async function verifyQ(q){
+  const r=await ai('Kerjakan soal pilihan ganda ini sendiri dengan teliti. Balas hanya JSON {"a":indeks pilihan yang benar mulai dari 0}.',`${q.q}\n${q.opts.map((o,i)=>i+'. '+o).join('\n')}`);
+  return r.a;
+}
+async function genOne(subj,bab,n,mode){
+  const meta={subj,bab,space:SUBJ[subj].space,sec:SUBJ[subj].sec||null,mode:mode||''};
+  if(subj==='treading'){
+    const passage=await ai('Kamu penulis soal TOEFL ITP Reading. Tulis hanya teks bacaannya, tanpa judul dan tanpa markdown.',`Tulis bacaan akademik bahasa Inggris sekitar 130 kata, topik bebas, yang cocok untuk menguji keterampilan "${bab}".`,false);
+    const r=await ai(SYS_JSON,`Dari bacaan ini, buat ${n} soal pilihan ganda gaya TOEFL ITP Reading jenis "${bab}", 4 pilihan, soal dan pilihan dalam bahasa Inggris.\n${FORMATQ}\n\nBacaan:\n${passage}`);
+    return r.map(x=>finalizeQ(x,Object.assign({ctx:passage},meta))).filter(Boolean);
+  }
+  const r=await ai(SYS_JSON,stylePrompt(subj,bab,n,mode)+'\n'+FORMATQ);
+  let qs=r.map(x=>finalizeQ(x,meta)).filter(Boolean);
+  if(['matdas','kuan','verb'].includes(subj)){
+    const chk=await Promise.allSettled(qs.map(verifyQ));
+    qs=qs.filter((q,i)=>chk[i].status==='fulfilled'&&chk[i].value===q.a);
+    qs.forEach(q=>q.verified=true);
+  }
+  return qs;
+}
+async function genQuestions(subj,bab,need,mode,onProg){
+  const calls=Math.min(5,Math.ceil(need/3)),out=[];
+  const res=await Promise.allSettled(Array.from({length:calls},()=>genOne(subj,bab,3,mode)));
+  res.forEach(r=>{if(r.status==='fulfilled')out.push(...r.value)});
+  if(!out.length&&res.some(r=>r.status==='rejected'))throw new Error('gagal');
+  return out;
+}
+async function genMateri(subj,bab){
+  const toefl=SUBJ[subj].space==='TOEFL';
+  const A=await ai(SYS_JSON,`Tulis bagian pertama materi belajar "${bab}" (${SUBJ[subj].name}) untuk siswa SMA yang belajar untuk ${toefl?'TOEFL ITP':'SIMAK UI'}. Jelaskan alasan, bukan cuma jalan pintas.\nFormat: {"inti":"2-3 kalimat","konsep":"penjelasan pelan-pelan 4-6 kalimat dengan alasan","rumus":[{"w":"kapan dipakai","t":"${toefl?'pola kalimat atau aturan dengan contoh pendek':'rumus atau aturan'}"}],"rumusNote":"1 kalimat cara mengingat"} dengan 4 sampai 6 item rumus.`);
+  const B=await ai(SYS_JSON,`Tulis bagian kedua materi "${bab}" (${SUBJ[subj].name}).\nFormat: {"contoh":{"soal":"satu soal contoh","steps":[{"t":"langkah","why":"alasan langkah"}]},"jebakan":["3 kesalahan yang sering terjadi"],"cek":[{"q":"soal","o":["4 pilihan"],"a":indeksBenarMulai0,"fb":"pembahasan singkat"}]} dengan 3 soal cek, 4 sampai 5 langkah, langkah terakhir berisi pengecekan.`);
+  return Object.assign({},A,B);
+}
+
+/* =========================================================
+   PENJALAN SOAL (latihan, kuis mingguan, ulang error)
+   ========================================================= */
+let RUN=null;
+function startRun(cfg){RUN=Object.assign({i:0,ans:[],t0:Date.now()},cfg);if(RUN.mode==='exam'){RUN.left=RUN.secs;RUN.tick=setInterval(()=>{RUN.left--;const el=$('#tleft');if(el)el.textContent=fmtT(RUN.left);if(RUN.left<=0){finishRun()}},1000)}renderRun()}
+const fmtT=s=>String(Math.floor(Math.max(0,s)/60)).padStart(2,'0')+':'+String(Math.max(0,s)%60).padStart(2,'0');
+const L=['A','B','C','D','E'];
+function qBlock(q,i,n,mode){
+  const R=RUN, a=R.ans[i], answered=a!=null&&mode==='practice';
+  return `${q.ctx?`<div class="ctx">${esc(q.ctx)}</div>`:''}<div class="qtext">${esc(q.q)}</div>`+
+  q.opts.map((o,k)=>{
+    let c='opt';
+    if(mode==='practice'&&a!=null){if(k===q.a)c+=' good';else if(k===a)c+=' bad'}
+    if(mode==='exam'&&a===k)c+=' sel';
+    return `<button class="${c}" data-a="pick" data-k="${k}" ${answered?'disabled':''}>${L[k]}. ${esc(o)}</button>`}).join('');
+}
+function stepsHTML(q){return `<ol>${(q.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`}
+function renderRun(){
+  const R=RUN, n=R.qs.length, q=R.qs[R.i], v=$('#view');
+  if(R.mode==='exam'){
+    v.innerHTML=`<div class="timer"><span>${esc(R.title)}</span><span>Sisa waktu <span id="tleft">${fmtT(R.left)}</span></span></div>
+      <div class="win orange"><div class="bar">Soal ${R.i+1} dari ${n}</div><div class="body">${qBlock(q,R.i,n,'exam')}
+      <div style="margin-top:8px"><button class="btn alt sm" data-a="prev" ${R.i===0?'disabled':''}>Sebelumnya</button> <button class="btn alt sm" data-a="clear">Kosongkan jawaban</button> <button class="btn sm" data-a="next" ${R.i===n-1?'disabled':''}>Berikutnya</button></div></div></div>
+      <div class="palette">${R.qs.map((_,k)=>`<button class="pal ${R.ans[k]!=null?'done':''} ${k===R.i?'cur':''}" data-a="jump" data-k="${k}" aria-label="Soal ${k+1}">${k+1}</button>`).join('')}</div>
+      <p class="m">Penilaian: +4 benar, −1 salah, 0 kosong.</p>
+      <button class="btn" data-a="finish">Selesai dan lihat hasil</button>`;
+    return;
+  }
+  const a=R.ans[R.i];
+  v.innerHTML=`<p class="crumb">${esc(R.title)}</p>
+    <div class="win orange"><div class="bar">Soal ${R.i+1} dari ${n}</div><div class="body">${qBlock(q,R.i,n,'practice')}
+    ${a!=null?`<div class="fb"><b>${a===q.a?'Benar.':'Belum tepat. Jawaban benar: '+L[q.a]+'.'}</b> Pembahasan:${stepsHTML(q)}</div>
+      <div style="margin-top:10px"><button class="btn sm" data-a="next2">${R.i===n-1?'Lihat hasil':'Soal berikutnya'}</button> <button class="btn alt sm" data-a="report">Laporkan soal ini</button> <button class="btn alt sm" data-a="recheck">Cek ulang</button> <span id="rc" class="m"></span></div>`:''}
+    </div></div><button class="btn alt sm" data-a="quit">Keluar dari sesi</button>`;
+}
+function finishRun(){
+  const R=RUN; if(!R)return; clearInterval(R.tick);
+  let c=0,w=0,b=0;
+  R.qs.forEach((q,i)=>{const a=R.ans[i];if(R.rep&&R.rep[q.id])return;if(a==null){b++;return}
+    if(q.sec){S.stats[q.sec][0]++;if(a===q.a)S.stats[q.sec][1]++}
+    if(a===q.a){c++;if(R.mode==='review')S.errors=S.errors.filter(e=>e.q.id!==q.id)}else{w++;addError(q)}});
+  const n=R.qs.length, score=4*c-w, pct=Math.round(100*Math.max(0,score)/(4*n)), acc=Math.round(100*c/n), ansd=c+w;
+  markStudy();
+  if(R.onFinish)R.onFinish({c,w,b,n,pct,acc,score,ansd});
+  save();
+  const rev=R.qs.map((q,i)=>{const a=R.ans[i];const ok=a===q.a;return `<div class="win ${a==null?'yellow':ok?'kiwi':'red'}"><div class="bar">Soal ${i+1}: ${a==null?'kosong':ok?'benar':'salah'}</div><div class="body">${q.ctx?`<div class="ctx">${esc(q.ctx)}</div>`:''}<div class="qtext">${esc(q.q)}</div><p class="m">Jawabanmu: ${a==null?'-':L[a]+'. '+esc(q.opts[a])}<br>Jawaban benar: ${L[q.a]}. ${esc(q.opts[q.a])}</p><div class="fb">Pembahasan:${stepsHTML(q)}</div></div></div>`}).join('');
+  $('#view').innerHTML=`<h1>Hasil</h1><p class="m">${esc(R.title)}</p>
+    <div class="win kiwi"><div class="bar">Ringkasan</div><div class="body"><div class="plant"><div class="big">${R.mode==='exam'?pct+'%':acc+'%'}</div><div>${c} benar, ${w} salah, ${b} kosong dari ${n} soal${R.mode==='exam'?`<br>Skor ${score} dari ${4*n} (+4, −1, 0)`:''}</div></div>
+    <div style="margin-top:10px"><button class="btn" data-a="go" data-to="${R.back||'home'}">Selesai</button></div></div></div>${rev}`;
+  RUN=null; window.scrollTo(0,0);
+}
+
+/* =========================================================
+   HALAMAN
+   ========================================================= */
+const win=(t,b,c='')=>`<div class="win ${c}"><div class="bar">${t}</div><div class="body">${b}</div></div>`;
+const barx=(l,v,cls='')=>`<div class="prow"><div class="l"><span>${l}</span><span>${v==null?'belum ada data':v+'%'}</span></div><div class="pbar"><i class="${cls}" style="width:${v||0}%"></i></div></div>`;
+const head=(c,t,s='')=>`<p class="crumb">${c}</p><h1>${t}</h1>${s?`<p class="m">${s}</p>`:''}`;
+const loading=m=>`<div class="loading"><i></i><span>${m}</span></div>`;
+const P={};
+
+P.home=()=>{
+  const n=streakCount(), now=new Date(), mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
+  const names=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+  const days=names.map((nm,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const ds=dstr(d);
+    if(S.days[ds])return `<span class="d">${FRUIT[i]}<small>${nm}</small></span>`;
+    if(ds===today())return `<span class="now">🌱<small>${nm}</small></span>`;
+    return `<span class="f">&nbsp;<small>${nm}</small></span>`}).join('');
+  const lv=curLevel(), ct=currentTense();
+  const item=(k,txt,e,manual)=>`<div class="todo ${dflag(k)?'done':''}"><input type="checkbox" ${dflag(k)?'checked':''} ${manual?'data-a="manual" data-k="'+k+'"':'disabled'} data-e="${e}" aria-label="${esc(txt)}"><label>${txt} <span class="tag ${manual?'y':''}">${manual?'centang sendiri':'otomatis'}</span></label></div>`;
+  const daysLeft=Math.max(0,Math.ceil((new Date(2027,5,1)-now)/86400000));
+  const dayNum=Math.floor((new Date(today()+'T00:00:00')-new Date(S.start+'T00:00:00'))/86400000)+1;
+  return head('Beranda','Halo, ayo belajar!',`Hari ke-${dayNum} sejak kamu mulai`)+
+  win('Kebun streak',`<div class="plant"><div class="em">${plantFor(n)}</div><div><div class="big">${n} hari</div><p class="m">berturut-turut. Rekor terbaikmu ${Math.max(bestStreak(),n)} hari.</p></div></div><div class="days">${days}</div><div class="hint">Satu streak gabungan: hari dihitung kalau kamu belajar di SIMAK atau TOEFL, salah satu cukup.</div>`,'kiwi')+
+  win('Checklist hari ini',`<p class="grp">SIMAK UI</p>${item('hit','Latihan harian: hitungan','🍓')}${item('ing','Latihan harian: Bahasa Inggris','🍊')}${item('rS','Reading harian SIMAK, level '+lv,'🍋')}
+    <p class="grp">TOEFL ITP</p>${item('ten',ct?`Tense hari ini: ${ct.t}, hari ${ct.day}`:'Semua 8 tense selesai','🥝')}${item('rT','Reading harian TOEFL','🍒')}
+    <p class="grp">Lainnya</p>${item('vocab3','Catat 3 kata baru','🌼',true)}`,'red')+
+  `<div class="two">`+
+  win('SIMAK UI',`<p class="m">Materi dan latihan harian</p>${barx('Progres belajar',simakPct())}<button class="btn" data-a="go" data-to="simak">Masuk SIMAK</button>`,'orange')+
+  win('TOEFL ITP',`<p class="m">Target 550, tes Juni 2027</p>${barx('Progres belajar',toeflPct())}<button class="btn" data-a="go" data-to="toefl">Masuk TOEFL</button>`)+`</div>`+
+  win('Hitung mundur TOEFL',`<div class="plant"><div class="big">${daysLeft}</div><div><b>hari lagi</b><p class="m">sampai awal Juni 2027 (perkiraan)</p></div></div>`,'yellow');
+};
+
+P.simak=()=>head('SIMAK UI','Beranda SIMAK','Lima mata uji, satu ruang')+
+  `<div class="two">`+win('Latihan hari ini',`<p class="m">Pilih mata uji, lalu bab yang mau dilatih.</p><button class="btn" data-a="go" data-to="s:matdas">Matematika Dasar</button><button class="btn alt" data-a="go" data-to="s:ing">Bahasa Inggris</button>`,'orange')+
+  win('Kuis mingguan',`<p class="m">Format soal SIMAK, ber-timer.</p><button class="btn" data-a="go" data-to="weekly">Lihat kuis</button>`,'red')+`</div>`+
+  win('Per mata uji',SIMAK_KEYS.map(k=>`<div class="prow"><div class="l"><span>${SUBJ[k].name}</span><button class="btn sm alt" data-a="go" data-to="s:${k}">Buka</button></div><div class="pbar"><i style="width:${subjPct(k)}%"></i></div></div>`).join(''));
+
+P.subject=k=>{
+  const X=SUBJ[k], next=X.babs.find(b=>!babDone(k,b));
+  return head(X.space==='SIMAK'?'SIMAK UI':'TOEFL ITP',X.name,X.babs.length+' bab, tiap bab punya materi, latihan, dan kuis mingguan')+
+  win('Daftar bab',`<div class="list">`+X.babs.map((b,i)=>{
+    const done=babDone(k,b), isNext=b===next;
+    return `<div class="item"><span class="nm">${i+1}. ${esc(b)}${done?'<span class="tag g">Selesai</span>':isNext?'<span class="tag y">Berikutnya</span>':''}</span>
+    <button class="btn sm alt" data-a="go" data-to="materi:${k}|${esc(b)}">Materi</button>
+    <button class="btn sm" data-a="practice" data-s="${k}" data-b="${esc(b)}">Latihan</button></div>`}).join('')+`</div>`,'orange');
+};
+
+P.toefl=()=>{
+  const r=['listening','structure','reading'].map(s=>({s,r:readiness(s)})), ct=currentTense();
+  const names={listening:'Listening',structure:'Structure and Written Expression',reading:'Reading'};
+  const ests=r.filter(x=>x.r);
+  return head('TOEFL ITP','Beranda TOEFL','Target skor 550, tes Juni 2027')+
+  win('Dua bar yang berbeda',`${barx('Progres belajar (materi dan tes yang selesai)',toeflPct())}
+    <p class="m" style="margin-top:10px">Kesiapan skor, perkiraan menuju 550 (rata-rata 55 per bagian)</p>
+    ${r.map(x=>barx(names[x.s]+(x.r?` (perkiraan ${x.r.est})`:''),x.r?x.r.pct:null,'o')).join('')}
+    <div class="hint">Perkiraan baru muncul setelah minimal 5 soal per bagian, dan baru akurat setelah try out penuh. Skor ITP asli tetap bergantung pada tes resminya.</div>`,'kiwi')+
+  `<div class="two">`+
+  win('Tense hari ini',ct?`<p><b>${esc(ct.t)}</b><br><span class="m">Hari ${ct.day} dari 3: ${DAYNAME[ct.day-1]}</span></p><button class="btn" data-a="go" data-to="structure">Buka</button>`:`<p>Semua 8 tense selesai.</p>`,'orange')+
+  win('Try out',`<p class="m">3 tes lengkap dari PDF-mu.</p><button class="btn" data-a="go" data-to="tryout:TOEFL">Lihat try out</button>`)+`</div>`;
+};
+
+P.structure=()=>{
+  const ct=currentTense();
+  return head('TOEFL ITP','Structure and Written Expression','8 tense tambahan, 3 hari per tense (24 hari)')+
+  win('Jalur 8 tense',`<div class="list">`+SUBJ.tense.babs.map((t,i)=>{
+    const d=tenseDays(t), isCur=ct&&ct.t===t;
+    const btns=[1,2,3].map(day=>{const open=day<=d+1;return `<button class="btn sm ${day<=d?'alt':''}" data-a="tpractice" data-b="${esc(t)}" data-day="${day}" ${open&&(isCur||d>=day||d===3)?'':'disabled'}>Hari ${day}: ${DAYNAME[day-1]}</button>`}).join(' ');
+    return `<div class="item"><span class="nm">${i+1}. ${esc(t)}${d===3?'<span class="tag g">Selesai</span>':isCur?'<span class="tag y">Sekarang</span>':'<span class="tag">Terkunci</span>'}</span><button class="btn sm alt" data-a="go" data-to="materi:tense|${esc(t)}">Materi</button>${btns}</div>`}).join('')+`</div>`,'orange')+
+  win('Grammar lain dan error identification',`<div class="list">`+SUBJ.tgram.babs.map(b=>`<div class="item"><span class="nm">${esc(b)}${babDone('tgram',b)?'<span class="tag g">Selesai</span>':''}</span><button class="btn sm alt" data-a="go" data-to="materi:tgram|${esc(b)}">Materi</button><button class="btn sm" data-a="practice" data-s="tgram" data-b="${esc(b)}">Latihan</button></div>`).join('')+`</div>`);
+};
+P.treading=()=>head('TOEFL ITP','Reading','Strategi per jenis soal')+
+  win('Jenis soal',`<div class="list">`+SUBJ.treading.babs.map(b=>`<div class="item"><span class="nm">${esc(b)}${babDone('treading',b)?'<span class="tag g">Selesai</span>':''}</span><button class="btn sm alt" data-a="go" data-to="materi:treading|${esc(b)}">Materi</button><button class="btn sm" data-a="practice" data-s="treading" data-b="${esc(b)}">Latihan</button></div>`).join('')+`</div>`,'orange')+
+  win('Reading harian',`<button class="btn" data-a="go" data-to="reading:TOEFL">Buka reading harian TOEFL</button>`);
+P.listening=()=>head('TOEFL ITP','Listening','Latihan dari script')+
+  win('Latihan dari script',`<p class="m">Audio asli tidak ada di PDF, jadi latihan memakai script percakapan. AI membuat script pendek dan 3 soal.</p><button class="btn" data-a="listen">Mulai latihan listening</button>`,'orange');
+
+P.materi=arg=>{
+  const [subj,bab]=arg.split(/\|(.+)/);
+  const m=MATERI_STATIC[subj+'|'+bab]||CACHE.materi[subj+'|'+bab];
+  const back=SUBJ[subj].space==='TOEFL'?(subj==='tense'?'structure':subj==='treading'?'treading':'structure'):'s:'+subj;
+  if(!m)return head('Materi',esc(bab),SUBJ[subj].name)+win('Materi belum ada',`<div class="empty">Materi untuk topik ini belum dibuat.</div><button class="btn" data-a="genmateri" data-s="${subj}" data-b="${esc(bab)}">Buat materi dengan AI</button><p class="m">Materi buatan AI bisa keliru, jadi bandingkan dengan Fundamental dan laporkan kalau ada yang janggal.</p>`,'red');
+  CURM=m;
+  return head('Materi',esc(bab),SUBJ[subj].name)+
+  win('1. Intinya dulu',`<p>${esc(m.inti)}</p>`,'kiwi')+
+  win('2. Konsep dan alasannya',`<p>${esc(m.konsep)}</p>${m.svg||''}`)+
+  win('3. Rumus dan aturan',`<div class="formula">${(m.rumus||[]).map(r=>`<div class="row"><span class="when">${esc(r.w)}</span><span>${esc(r.t)}</span></div>`).join('')}</div>${m.rumusNote?`<p class="m" style="margin-top:8px">${esc(m.rumusNote)}</p>`:''}`,'yellow')+
+  win('4. Contoh bertahap',`<div class="ctx">${esc(m.contoh.soal)}</div><p class="m">Coba kerjakan sendiri dulu, lalu tap tombol untuk melihat langkahnya satu per satu.</p><ol class="steps" id="steps">${m.contoh.steps.map(s=>`<li><b>Langkah.</b> ${esc(s.t)}<span class="why">${esc(s.why)}</span></li>`).join('')}</ol><button class="btn" id="nextStep" data-a="step">Langkah berikutnya</button>`,'orange')+
+  win('5. Jebakan yang sering muncul',m.jebakan.map(j=>`<p>${esc(j)}</p>`).join(''),'red')+
+  win('6. Cek pemahaman',(m.cek||[]).map((c,qi)=>`<div class="qblk" data-qi="${qi}"><p class="qtext">${qi+1}. ${esc(c.q)}</p>${c.o.map((o,k)=>`<button class="opt" data-a="cek" data-qi="${qi}" data-k="${k}">${L[k]}. ${esc(o)}</button>`).join('')}<div class="fb" style="display:none"></div></div>`).join('')+`<p class="m" id="cekScore"></p>`,'kiwi')+
+  `<button class="btn" data-a="practice" data-s="${subj}" data-b="${esc(bab)}" data-day="1">Mulai latihan</button><button class="btn alt" data-a="go" data-to="${back}">Kembali</button>`;
+};
+let CURM=null, STEPN=0, CEK={a:0,c:0};
+
+P.weekly=()=>head('SIMAK UI','Kuis mingguan','Satu kuis per bab, format soal SIMAK, ber-timer')+
+  win('Aturan main',`<table><tr><td>Jumlah soal</td><td>sampai 12 (dari bank dan AI)</td></tr><tr><td>Waktu</td><td>sekitar 100 detik per soal</td></tr><tr><td>Penilaian</td><td>+4 benar, −1 salah, 0 kosong</td></tr><tr><td>Pembahasan</td><td>Muncul setelah kuis selesai</td></tr></table>`,'red')+
+  SIMAK_KEYS.map(k=>win(SUBJ[k].name,`<details><summary>Pilih bab (${SUBJ[k].babs.length})</summary><div class="list">`+SUBJ[k].babs.map(b=>{const w=S.weekly[babKey(k,b)];return `<div class="item"><span class="nm">${esc(b)}${w?`<span class="tag g">${w.pct}%</span>`:''}</span><button class="btn sm" data-a="weekly" data-s="${k}" data-b="${esc(b)}">Kerjakan</button></div>`}).join('')+`</div></details>`,'orange')).join('');
+
+P.tryout=sp=>head(sp==='SIMAK'?'SIMAK UI':'TOEFL ITP','Try out '+sp,'Mode penuh dengan timer')+
+ (sp==='SIMAK'
+  ?win('Format SIMAK UI',`<table><tr><td>Kemampuan Dasar</td><td>45 soal, 60 menit</td></tr><tr><td>Penalaran (Verbal, Kuantitatif, Logika)</td><td>85 soal, 105 menit</td></tr><tr><td>Penilaian</td><td>+4, −1, 0</td></tr></table>`,'red')+win('Soal try out',`<div class="empty">Belum ada soal try out. Upload soal SIMAK tahun lalu lewat halaman Upload, lalu soalnya masuk ke bank.</div><button class="btn" data-a="go" data-to="upload">Upload soal</button>`)
+  :win('Format ITP',`<table><tr><td>Listening</td><td>50 soal</td></tr><tr><td>Structure and Written Expression</td><td>40 soal, 25 menit</td></tr><tr><td>Reading</td><td>50 soal, 55 menit</td></tr></table>`,'red')+win('Daftar try out',`<div class="list">${['ETS Volume 3, Tes A','ETS Volume 3, Tes B','E-Book Practice Test 01'].map(x=>`<div class="item"><span class="nm">${x}<span class="tag">soal belum diimpor</span></span></div>`).join('')}</div><p class="m">Soal dari PDF kamu masukkan lewat halaman Upload, beberapa soal per langkah.</p><button class="btn" data-a="go" data-to="upload">Upload soal</button>`));
+
+P.reading=sp=>{
+  const isS=sp==='SIMAK', lv=isS?(S.cur&&S.cur.lvl)||curLevel():'', key=isS?'SIMAK|'+lv:'TOEFL';
+  const art=S.art[key];
+  const map=isS?win('Peta level A1 sampai B2',`<div class="lvls">${LVK.map(k=>{const u=unlocked(k),r=S.reads.SIMAK[k];return `<button class="lv ${k===lv?'on':''} ${u?'':'lock'}" data-a="setlvl" data-l="${k}" aria-label="Level ${k}"><b>${k}</b><small>${u?(r.n>=10?'Selesai':'Terbuka'):'Terkunci'}</small><small>${Math.min(r.n,10)}/10 artikel</small></button>`}).join('')}</div>
+    <div class="hint"><b>Level ${lv}:</b> ${LV[lv].ci}. Panjang teks ${LV[lv].w}.</div>
+    <p class="m" style="margin-top:8px">Naik level kalau 10 artikel selesai dan rata-rata kuis pemahaman minimal 70%. ${unlocked(lv)?'':'Level ini masih terkunci. '}<button class="btn sm alt" data-a="openlvl" data-l="${lv}" ${unlocked(lv)?'style="display:none"':''}>Mulai dari level ini</button></p>`,'yellow'):'';
+  let body;
+  if(!art)body=`<div class="empty">Belum ada artikel untuk ${isS?'level '+lv:'hari ini'}.</div><button class="btn" data-a="newart" data-sp="${sp}" data-l="${lv}">Buat artikel baru</button>`;
+  else body=`<h2 style="margin-top:0">${esc(art.title)}</h2><p class="article">${art.text.split(/(\s+)/).map(w=>{if(/^\s+$/.test(w))return w;const c=w.replace(/[^A-Za-z'\u2019-]/g,'').toLowerCase();return c?`<button class="w ${S.vocab.some(v=>v.w===c)?'saved':''}" data-a="word" data-w="${esc(c)}">${esc(w)}</button>`:esc(w)}).join('')}</p>
+    <p class="m">Tap kata untuk melihat arti. Terjemahan tidak muncul sebelum kamu tap.</p><div id="pop"></div>
+    <div style="margin-top:8px"><button class="btn alt sm" data-a="newart" data-sp="${sp}" data-l="${lv}">Artikel baru</button> <button class="btn alt sm" data-a="markread" data-sp="${sp}">Tandai selesai baca</button></div>`;
+  return head(isS?'SIMAK UI':'TOEFL ITP','Reading harian '+sp,isS?'Bertingkat dari A1 sampai B2':'Satu artikel akademik, sekitar 5 menit')+map+
+   win('Artikel hari ini'+(isS?' (level '+lv+')':''),body,'kiwi')+
+   (art?win('Mini kuis setelah membaca',`<p class="m">Pilih salah satu, 4 soal tiap kuis. Kuis pemahaman menentukan naik level.</p><button class="btn" data-a="rq" data-t="kosakata" data-sp="${sp}">Kuis kosakata</button><button class="btn" data-a="rq" data-t="tenses" data-sp="${sp}">Kuis tenses</button><button class="btn" data-a="rq" data-t="pemahaman" data-sp="${sp}">Kuis pemahaman</button>`,'red'):'');
+};
+
+P.progres=()=>{
+  const nm={listening:'Listening',structure:'Structure and Written Expression',reading:'Reading'};
+  const rd=['listening','structure','reading'].map(s=>({s,r:readiness(s)}));
+  const all=rd.every(x=>x.r)?Math.round(rd.reduce((a,x)=>a+x.r.est,0)/3*10):null;
+  return head('Catatan','Progres')+
+  `<div class="two">`+win('SIMAK UI',SIMAK_KEYS.map(k=>barx(SUBJ[k].name,subjPct(k))).join('')+`<p class="m">Persen = bab yang sudah ditandai selesai (latihan ≥70% atau kuis mingguan ≥70%).</p>`,'orange')+
+  win('TOEFL ITP',barx('Progres belajar',toeflPct())+`<p class="m">Rumus: 60% tense (24 hari), 20% reading harian (10 artikel), 20% try out (3 tes).</p><p class="m" style="margin-top:10px">Kesiapan skor menuju 550 (perkiraan)</p>`+rd.map(x=>barx(nm[x.s]+(x.r?` (${x.r.est})`:''),x.r?x.r.pct:null,'o')).join('')+(all?`<p><b>Perkiraan skor total kasar: ${all}</b></p>`:''))+`</div>`+
+  win('Level reading SIMAK',LVK.map(k=>`${k}: ${Math.min(S.reads.SIMAK[k].n,10)}/10 artikel, rata-rata kuis ${avg(S.reads.SIMAK[k].sc)}%`).join('<br>'),'yellow')+
+  win('Kuis mingguan',Object.keys(S.weekly).length?`<div class="ts"><table><tr><th>Bab</th><th>Skor</th><th>Tanggal</th></tr>${Object.entries(S.weekly).map(([k,v])=>`<tr><td>${esc(k.split('|')[1])}</td><td>${v.pct}%</td><td>${v.d}</td></tr>`).join('')}</table></div>`:`<div class="empty">Belum ada kuis mingguan yang dikerjakan.</div>`);
+};
+
+P.errorlog=()=>head('Catatan','Error log','Soal yang pernah salah, siap diulang')+
+  win('Daftar',S.errors.length?`<div class="ts"><table><tr><th>Soal</th><th>Ruang</th><th>Tanggal</th></tr>${S.errors.map(e=>`<tr><td>${esc(e.q.q.slice(0,90))}${e.q.q.length>90?'…':''}</td><td><span class="tag ${e.space==='SIMAK'?'o':'g'}">${e.space}</span></td><td>${e.t}</td></tr>`).join('')}</table></div><button class="btn" data-a="retry" data-sp="all">Ulangi semua (${S.errors.length})</button><button class="btn alt" data-a="retry" data-sp="SIMAK">Ulangi SIMAK</button><button class="btn alt" data-a="retry" data-sp="TOEFL">Ulangi TOEFL</button>`:`<div class="empty">Belum ada soal yang salah. Soal yang kamu jawab salah akan masuk ke sini.</div>`,'red');
+
+P.kosakata=()=>head('Catatan','Buku kosakata','Kata yang kamu simpan dari reading harian')+
+  win('Cek arti kata',`<input type="text" id="lw" placeholder="Ketik kata yang ingin dicari" aria-label="Cari kata"><button class="btn" data-a="lookupbox">Cari arti</button><div id="lres"></div>`,'kiwi')+
+  win(`Kata tersimpan (${S.vocab.length})`,S.vocab.length?`<div class="list">${S.vocab.map((v,i)=>`<div class="item"><span class="nm"><b>${esc(v.w)}</b> <span class="tag">${esc(v.pos||'')}</span><br>${esc(v.arti)}<br><span class="m">${esc(v.contoh||'')}</span></span><button class="btn sm alt" data-a="delvocab" data-i="${i}">Hapus</button></div>`).join('')}</div><button class="btn" data-a="vquiz">Kuis ulang kata</button>`:`<div class="empty">Belum ada kata. Tap kata di reading harian, lalu simpan.</div>`);
+
+P.upload=()=>head('Catatan','Upload dan buat soal')+
+  `<div class="two">`+
+  win('Upload soal',`<p class="m">Foto atau PDF soal. AI membacanya dan mengubahnya jadi soal kuis. Kamu cek dulu sebelum masuk bank soal.</p>
+   <label class="m" for="upf">File (gambar atau PDF)</label><input type="file" id="upf" accept="image/*,application/pdf">
+   <label class="m" for="upn" style="display:block;margin-top:8px">Mulai dari nomor</label><input type="number" id="upn" value="1" min="1">
+   <label class="m" for="ups" style="display:block;margin-top:8px">Masuk ke mata uji</label><select id="ups">${Object.keys(SUBJ).map(k=>`<option value="${k}">${SUBJ[k].space}: ${SUBJ[k].name}</option>`).join('')}</select>
+   <label class="m" for="upb" style="display:block;margin-top:8px">Topik atau bab</label><input type="text" id="upb" placeholder="misal: Nilai mutlak">
+   <button class="btn" data-a="doupload">Baca soal (maks. 3 per langkah)</button>`,'orange')+
+  win('Buat soal baru',`<p class="m">Pilih mata uji dan bab, AI membuat soal baru.</p>
+   <label class="m" for="gs">Mata uji</label><select id="gs" data-a="gsubj">${Object.keys(SUBJ).map(k=>`<option value="${k}">${SUBJ[k].space}: ${SUBJ[k].name}</option>`).join('')}</select>
+   <label class="m" for="gb" style="display:block;margin-top:8px">Bab</label><select id="gb">${SUBJ.matdas.babs.map(b=>`<option>${esc(b)}</option>`).join('')}</select>
+   <button class="btn" data-a="dogen">Buat 3 soal</button>`)+`</div><div id="upres"></div>`;
+
+P.settings=()=>head('Catatan','Pengaturan')+
+  win('Data belajarmu',`<p class="m">Disimpan otomatis di perangkat/akun ini. Ekspor untuk cadangan, atau impor untuk memulihkan.</p>
+  <button class="btn" data-a="export">Ekspor data</button><button class="btn alt" data-a="importbtn">Impor data</button><input type="file" id="imp" accept="application/json" style="display:none">
+  <button class="btn alt" data-a="resetall">Hapus semua data</button><div id="setres"></div>`,'orange');
+
+/* =========================================================
+   NAVIGASI
+   ========================================================= */
+const SIMAK_NAV=[['simak','Beranda SIMAK'],['s:matdas','Matematika Dasar'],['s:kuan','Kuantitatif'],['s:ing','Bahasa Inggris'],['s:ind','Bahasa Indonesia'],['s:verb','Verbal dan Logika'],['reading:SIMAK','Reading harian (A1-B2)'],['weekly','Kuis mingguan'],['tryout:SIMAK','Try out SIMAK']];
+const TOEFL_NAV=[['toefl','Beranda TOEFL'],['structure','Structure'],['treading','Reading'],['listening','Listening'],['reading:TOEFL','Reading harian TOEFL'],['tryout:TOEFL','Try out TOEFL']];
+const CAT_NAV=[['progres','Progres'],['errorlog','Error log'],['kosakata','Buku kosakata'],['upload','Upload dan buat soal'],['settings','Pengaturan']];
+let ROUTE='home';
+function buildNav(){
+  const b=(k,t)=>`<button class="nav" data-a="go" data-to="${k}">${t}</button>`;
+  $('#side').innerHTML=`<div class="sidehead"><span class="ws">Belajar bareng</span><button class="closeBtn" data-a="closeMenu" aria-label="Tutup menu">Tutup</button></div>`+
+    b('home','Beranda')+
+    `<details class="simak" open><summary>SIMAK UI</summary>${SIMAK_NAV.map(x=>b(x[0],x[1])).join('')}</details>`+
+    `<details class="toefl" open><summary>TOEFL ITP</summary>${TOEFL_NAV.map(x=>b(x[0],x[1])).join('')}</details>`+
+    `<div class="lbl">Catatan</div>`+CAT_NAV.map(x=>b(x[0],x[1])).join('');
+}
+function setActive(){$$('#side button.nav').forEach(b=>b.classList.toggle('on',b.dataset.to===ROUTE))}
+function go(route){
+  if(RUN&&RUN.tick)clearInterval(RUN.tick); RUN=null;
+  ROUTE=route; const [k,a]=route.split(/:(.+)/);
+  let html;
+  try{
+    if(k==='s')html=P.subject(a); else if(P[k])html=P[k](a); else html=P.home();
+  }catch(e){console.error(e);html=`<div class="banner">Halaman gagal ditampilkan: ${esc(e.message)}</div>`}
+  $('#view').innerHTML=(loadFailed?`<div class="banner">Data belajarmu gagal dibaca, jadi penyimpanan dimatikan agar data lama tidak tertimpa. Muat ulang halaman ini.</div>`:'')+html;
+  STEPN=0;CEK={a:0,c:0};
+  setActive(); window.scrollTo(0,0);
+}
+function setSidebar(open){document.body.classList.toggle('side-closed',!open);S.sidebar=open;save()}
+
+/* =========================================================
+   AKSI (event delegation)
+   ========================================================= */
+const ACT={
+ go:d=>go(d.to),
+ closeMenu:()=>setSidebar(false),
+ manual:(d,el)=>{const dd=today();S.daily[dd]=S.daily[dd]||{};S.daily[dd][d.k]=el.checked;if(el.checked)markStudy();save();go(ROUTE)},
+ step:()=>{const li=$$('#steps li');if(STEPN<li.length){li[STEPN].classList.add('show');STEPN++}if(STEPN>=li.length){const b=$('#nextStep');b.textContent='Semua langkah sudah tampil';b.disabled=true}},
+ cek:d=>{const blk=$(`.qblk[data-qi="${d.qi}"]`);if(blk.dataset.done)return;blk.dataset.done=1;const c=CURM.cek[+d.qi];const opts=$$('.opt',blk);opts[c.a].classList.add('good');if(+d.k!==c.a)opts[+d.k].classList.add('bad');else CEK.c++;CEK.a++;const fb=$('.fb',blk);fb.style.display='block';fb.textContent=c.fb;$('#cekScore').textContent=`Skor: ${CEK.c} dari ${CEK.a} terjawab`},
+ genmateri:async(d)=>{const v=$('#view');v.innerHTML=loading('Membuat materi, sekitar 20 detik...');try{const m=await genMateri(d.s,d.b);CACHE.materi[d.s+'|'+d.b]=m;saveCache();go('materi:'+d.s+'|'+d.b)}catch(e){console.error(e);v.innerHTML=`<div class="banner">${AIERR}</div><button class="btn" data-a="go" data-to="${ROUTE}">Coba lagi</button>`}},
+ practice:async(d)=>{
+  const subj=d.s, bab=d.b, X=SUBJ[subj], mode=DAYNAME[(+d.day||1)-1];
+  const pool=()=>bankFor(subj,bab).filter(q=>!(subj==='tense'||subj==='tgram')||q.src==='bawaan'||q.mode===mode);
+  let qs=shuffle(pool());
+  const v=$('#view');
+  if(qs.length<6){
+    v.innerHTML=loading('Menyiapkan soal, sekitar 20 detik...');
+    try{const gen=await genQuestions(subj,bab,6-qs.length,mode);S.bank.push(...gen);save();qs=shuffle(pool())}
+    catch(e){console.error(e);if(!qs.length){v.innerHTML=`<div class="banner">${AIERR}</div><button class="btn" data-a="go" data-to="${ROUTE}">Kembali</button>`;return}}
+  }
+  qs=qs.slice(0,10);
+  if(!qs.length){v.innerHTML=`<div class="banner">Belum ada soal untuk topik ini.</div>`;return}
+  const key=ROUTE;
+  startRun({mode:'practice',title:`Latihan: ${bab}`,qs,back:key,onFinish:r=>{
+    if(r.ansd>=3){
+      if(X.space==='SIMAK'){if(subj==='matdas'||subj==='kuan')flag('hit');if(subj==='ing')flag('ing')}
+      if(subj==='tense'&&r.acc>=60){const cur=tenseDays(bab),day=+d.day||1;if(day===cur+1){S.tense[bab]=day;flag('ten')}}
+      if(r.ansd>=5&&r.acc>=70)setBabDone(subj,bab);
+      markStudy();
+    }}});
+ },
+ tpractice:d=>ACT.practice({s:'tense',b:d.b,day:d.day}),
+ pick:d=>{const R=RUN,k=+d.k;if(R.mode==='exam'){R.ans[R.i]=(R.ans[R.i]===k?undefined:k)}else{if(R.ans[R.i]!=null)return;R.ans[R.i]=k}renderRun()},
+ next:()=>{RUN.i=Math.min(RUN.qs.length-1,RUN.i+1);renderRun()},
+ prev:()=>{RUN.i=Math.max(0,RUN.i-1);renderRun()},
+ clear:()=>{RUN.ans[RUN.i]=undefined;renderRun()},
+ jump:d=>{RUN.i=+d.k;renderRun()},
+ next2:()=>{if(RUN.i>=RUN.qs.length-1)finishRun();else{RUN.i++;renderRun();window.scrollTo(0,0)}},
+ finish:()=>{if(!RUN)return;if(confirm('Selesai dan lihat hasil?'))finishRun()},
+ quit:()=>{if(!RUN)return;if(confirm('Keluar dari sesi ini? Jawabanmu sejauh ini dihitung.'))finishRun()},
+ report:()=>{const q=RUN.qs[RUN.i];S.hidden[q.id]=true;S.errors=S.errors.filter(e=>e.q.id!==q.id);RUN.rep=RUN.rep||{};RUN.rep[q.id]=true;save();const rc=$('#rc');if(rc)rc.textContent='Soal dilaporkan dan disembunyikan dari latihanmu berikutnya.'},
+ recheck:async()=>{const q=RUN.qs[RUN.i],rc=$('#rc');rc.textContent='Mengecek ulang...';try{const a=await verifyQ(q);rc.textContent=a===q.a?'AI mengerjakan sendiri dan hasilnya sama dengan kunci.':'Hati-hati: AI mendapat jawaban berbeda ('+L[a]+'). Kunci mungkin salah, bandingkan dengan Fundamental.'}catch(e){rc.textContent=AIERR}},
+ weekly:async(d)=>{
+  const v=$('#view');let qs=shuffle(bankFor(d.s,d.b));
+  if(qs.length<12){v.innerHTML=loading('Menyiapkan soal kuis, sekitar 30 detik...');try{const gen=await genQuestions(d.s,d.b,12-qs.length,'Campur');S.bank.push(...gen);save();qs=shuffle(bankFor(d.s,d.b))}catch(e){console.error(e)}}
+  qs=qs.slice(0,12);
+  if(qs.length<3){v.innerHTML=`<div class="banner">Soal untuk bab ini belum cukup. ${AIERR}</div><button class="btn" data-a="go" data-to="weekly">Kembali</button>`;return}
+  startRun({mode:'exam',title:`Kuis mingguan: ${d.b}`,qs,secs:qs.length*100,back:'weekly',onFinish:r=>{S.weekly[babKey(d.s,d.b)]={pct:r.pct,d:today()};if(r.pct>=70)setBabDone(d.s,d.b)}});
+ },
+ retry:d=>{let qs=S.errors.filter(e=>d.sp==='all'||e.space===d.sp).map(e=>e.q);if(!qs.length)return;startRun({mode:'review',title:'Ulangi soal yang salah',qs:shuffle(qs).slice(0,15),back:'errorlog'})},
+ setlvl:d=>{S.cur=S.cur||{};S.cur.lvl=d.l;save();go('reading:SIMAK')},
+ openlvl:d=>{S.reads.SIMAK[d.l].open=true;save();go('reading:SIMAK')},
+ newart:async(d)=>{
+  const sp=d.sp,lv=d.l,key=sp==='SIMAK'?'SIMAK|'+lv:'TOEFL',v=$('#view');
+  v.innerHTML=loading('Membuat artikel, sekitar 20 detik...');
+  try{
+    const topic=TOPICS[Math.floor(Math.random()*TOPICS.length)];
+    const wc=sp==='SIMAK'?LV[lv].wc:220;
+    const style=sp==='SIMAK'?`tingkat CEFR ${lv}: ${LV[lv].ci}`:'gaya teks akademik TOEFL ITP';
+    const raw=await ai('Kamu penulis teks bacaan bahasa Inggris untuk pelajar. Baris pertama adalah judul, baris kedua kosong, lalu isi teks. Tanpa markdown.',`Tulis artikel ${style}, sekitar ${wc} kata, topik: ${topic}.`,false);
+    const lines=raw.split('\n'),title=lines[0].replace(/^#+\s*/,'').trim(),text=lines.slice(1).join(' ').replace(/\s+/g,' ').trim();
+    let gloss=[];try{gloss=await ai(SYS_JSON,`Dari teks ini pilih 6 kata yang paling mungkin sulit bagi pelajar Indonesia. Format: [{"w":"kata huruf kecil","arti":"arti singkat","pos":"n/v/adj/adv","contoh":"kalimat contoh pendek"}]\n\n${text}`)}catch(e){}
+    S.art[key]={title,text,gloss,lvl:lv,sp};save();
+  }catch(e){console.error(e);if(sp==='SIMAK'&&FALLBACK_ART[lv]){S.art[key]=Object.assign({lvl:lv,sp},FALLBACK_ART[lv]);save()}else{v.innerHTML=`<div class="banner">${AIERR}</div><button class="btn" data-a="go" data-to="${ROUTE}">Kembali</button>`;return}}
+  go(ROUTE);
+ },
+ word:async(d,el)=>{
+  const key=ROUTE.endsWith('SIMAK')?'SIMAK|'+((S.cur&&S.cur.lvl)||curLevel()):'TOEFL',art=S.art[key];
+  const pop=$('#pop'),w=d.w;pop.innerHTML=`<div class="pop">${loading('Mencari arti...')}</div>`;
+  const sent=(art.text.match(new RegExp('[^.!?]*\\b'+w.replace(/[-\\^$*+?.()|[\]{}]/g,'\\$&')+'\\b[^.!?]*[.!?]?','i'))||[''])[0].trim();
+  let r=(art.gloss||[]).find(g=>g.w&&g.w.toLowerCase()===w)||CACHE.dict[w];
+  if(!r){try{r=await ai(SYS_JSON,`Kata: "${w}". Kalimat konteks: "${sent}". Format: {"arti":"arti dalam bahasa Indonesia sesuai konteks","pos":"n/v/adj/adv","contoh":"kalimat contoh pendek"}`);CACHE.dict[w]=r;saveCache()}catch(e){pop.innerHTML=`<div class="pop">${AIERR}</div>`;return}}
+  pop.innerHTML=`<div class="pop"><b>${esc(w)}</b> <span class="tag">${esc(r.pos||'')}</span><br>${esc(r.arti)}<br><span class="m">${esc(r.contoh||'')}</span><br><button class="btn sm" data-a="saveword" data-w="${esc(w)}">Simpan ke buku kosakata</button> <button class="btn sm alt" data-a="trans" data-sent="${esc(sent)}">Terjemahkan kalimat</button><div id="tr" class="m" style="margin-top:6px"></div></div>`;
+  CACHE.cur={w,r,sent};
+ },
+ saveword:()=>{const c=CACHE.cur;if(!c)return;if(!S.vocab.some(v=>v.w===c.w))S.vocab.push({w:c.w,arti:c.r.arti,pos:c.r.pos,contoh:c.r.contoh});save();$$('.w').forEach(b=>{if(b.dataset.w===c.w)b.classList.add('saved')});const b=$('[data-a=saveword]');if(b){b.textContent='Tersimpan';b.disabled=true}},
+ trans:async d=>{const el=$('#tr');el.textContent='Menerjemahkan...';try{el.textContent=await ai('Terjemahkan kalimat bahasa Inggris ini ke bahasa Indonesia. Balas hanya terjemahannya.',d.sent,false)}catch(e){el.textContent=AIERR}},
+ markread:d=>{flag(d.sp==='SIMAK'?'rS':'rT');go(ROUTE)},
+ rq:async d=>{
+  const sp=d.sp,lv=sp==='SIMAK'?((S.cur&&S.cur.lvl)||curLevel()):'',key=sp==='SIMAK'?'SIMAK|'+lv:'TOEFL',art=S.art[key],v=$('#view'),route=ROUTE;
+  v.innerHTML=loading('Menyiapkan soal, sekitar 15 detik...');
+  const desc={kosakata:'arti kata dalam konteks (kata diambil dari teks, pilihan berupa arti atau sinonim bahasa Inggris)',tenses:'tense: tanyakan tense sebuah kalimat dari teks atau minta melengkapi kalimat dengan bentuk verb yang benar',pemahaman:'pemahaman bacaan: main idea, detail, inference, atau reference'}[d.t];
+  try{
+    const r=await ai(SYS_JSON,`Dari teks ini buat 4 soal pilihan ganda (4 pilihan, dalam bahasa Inggris) jenis ${desc}. ${FORMATQ}\n\nTeks:\n${art.text}`);
+    const sec=d.t==='pemahaman'&&sp==='TOEFL'?'reading':(d.t==='tenses'&&sp==='TOEFL'?'structure':null);
+    const qs=r.map(x=>finalizeQ(x,{subj:'read',bab:d.t,space:sp,sec,ctx:d.t==='pemahaman'?art.text:undefined})).filter(Boolean);
+    if(!qs.length)throw new Error('kosong');
+    startRun({mode:'practice',title:`Kuis ${d.t}: ${art.title}`,qs,back:route,onFinish:res=>{
+      if(d.t==='pemahaman'){if(sp==='SIMAK'){const rr=S.reads.SIMAK[lv];rr.n++;rr.sc.push(res.acc)}else{S.reads.TOEFL.n++;S.reads.TOEFL.sc.push(res.acc)}flag(sp==='SIMAK'?'rS':'rT')}}});
+  }catch(e){console.error(e);v.innerHTML=`<div class="banner">${AIERR}</div><button class="btn" data-a="go" data-to="${route}">Kembali</button>`}
+ },
+ listen:async()=>{
+  const v=$('#view');v.innerHTML=loading('Membuat script listening, sekitar 20 detik...');
+  try{
+    const sc=await ai('Kamu penulis script percakapan untuk latihan TOEFL ITP Listening. Tulis hanya percakapan dua orang (Man dan Woman), tanpa markdown.','Tulis percakapan kampus sekitar 90 kata.',false);
+    const r=await ai(SYS_JSON,`Dari script ini buat 3 soal pilihan ganda (4 pilihan, bahasa Inggris) gaya TOEFL ITP Listening Part A/B. ${FORMATQ}\n\n${sc}`);
+    const qs=r.map(x=>finalizeQ(x,{subj:'listen',bab:'Listening',space:'TOEFL',sec:'listening',ctx:sc})).filter(Boolean);
+    startRun({mode:'practice',title:'Latihan Listening (dari script)',qs,back:'listening'});
+  }catch(e){console.error(e);v.innerHTML=`<div class="banner">${AIERR}</div><button class="btn" data-a="go" data-to="listening">Kembali</button>`}
+ },
+ lookupbox:async()=>{const w=$('#lw').value.trim().toLowerCase(),out=$('#lres');if(!w)return;out.innerHTML=loading('Mencari...');try{const r=CACHE.dict[w]||await ai(SYS_JSON,`Kata: "${w}". Format: {"arti":"arti bahasa Indonesia","pos":"n/v/adj/adv","contoh":"kalimat contoh"}`);CACHE.dict[w]=r;saveCache();CACHE.cur={w,r,sent:''};out.innerHTML=`<div class="pop"><b>${esc(w)}</b> <span class="tag">${esc(r.pos||'')}</span><br>${esc(r.arti)}<br><span class="m">${esc(r.contoh||'')}</span><br><button class="btn sm" data-a="saveword2">Simpan ke buku kosakata</button></div>`}catch(e){out.innerHTML=`<div class="banner">${AIERR}</div>`}},
+ saveword2:()=>{const c=CACHE.cur;if(!S.vocab.some(v=>v.w===c.w))S.vocab.push({w:c.w,arti:c.r.arti,pos:c.r.pos,contoh:c.r.contoh});save();go('kosakata')},
+ delvocab:d=>{S.vocab.splice(+d.i,1);save();go('kosakata')},
+ vquiz:()=>{
+  if(S.vocab.length<4){alert('Simpan minimal 4 kata dulu.');return}
+  const pick=shuffle(S.vocab).slice(0,8);
+  const qs=pick.map(v=>{const others=shuffle(S.vocab.filter(x=>x.w!==v.w)).slice(0,3).map(x=>x.arti);const o=shuffle([v.arti,...others]);return {id:'v-'+v.w,q:`Apa arti "${v.w}"?`,opts:o,a:o.indexOf(v.arti),steps:[`${v.w} (${v.pos||'-'}): ${v.arti}. ${v.contoh||''}`],space:'SIMAK',src:'kosakata'}});
+  startRun({mode:'practice',title:'Kuis ulang kata',qs,back:'kosakata'});
+ },
+ gsubj:d=>{},
+ dogen:async()=>{
+  const s=$('#gs').value,b=$('#gb').value,out=$('#upres');out.innerHTML=loading('Membuat soal, sekitar 20 detik...');
+  try{const gen=await genQuestions(s,b,3,'Latihan');if(!gen.length)throw new Error('kosong');S.bank.push(...gen);save();out.innerHTML=win('Soal baru sudah masuk bank',`<p>${gen.length} soal ditambahkan untuk <b>${esc(b)}</b>.</p><button class="btn" data-a="practice" data-s="${s}" data-b="${esc(b)}">Kerjakan sekarang</button>`,'kiwi')}catch(e){console.error(e);out.innerHTML=`<div class="banner">${AIERR}</div>`}
+ },
+ doupload:async()=>{
+  const f=$('#upf').files[0],out=$('#upres');if(!f){out.innerHTML=`<div class="banner">Pilih file dulu.</div>`;return}
+  const s=$('#ups').value,b=$('#upb').value.trim()||'Umum',n=$('#upn').value||'1';
+  out.innerHTML=loading('Membaca soal, sekitar 30 detik...');
+  try{
+    const data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=()=>rej(new Error('baca'));r.readAsDataURL(f)});
+    const isPdf=f.type==='application/pdf';
+    const content=[{type:isPdf?'document':'image',source:{type:'base64',media_type:f.type||'image/jpeg',data}},{type:'text',text:`Ambil paling banyak 3 soal pilihan ganda, mulai dari nomor ${n}, dari dokumen ini. Salin teks soal dan pilihan apa adanya. Jika dokumen memuat kunci jawaban, pakai itu; jika tidak, kerjakan sendiri dengan teliti dan isi "kd":false. ${FORMATQ.replace('pengecekan]}]','pengecekan],"kd":true}]')}`}];
+    const r=await ai(SYS_JSON,content);
+    const qs=r.map(x=>{const q=finalizeQ(x,{subj:s,bab:b,space:SUBJ[s].space,sec:SUBJ[s].sec||null});if(q){q.src='upload';q.keyFromAI=x.kd===false;q.id='up-'+uid()}return q}).filter(Boolean);
+    if(!qs.length)throw new Error('kosong');
+    window.PENDING=qs;
+    out.innerHTML=win('Cek hasil bacaan',qs.map((q,i)=>`<div class="ctx"><b>${i+1}.</b> ${esc(q.q)}<br>${q.opts.map((o,k)=>`${L[k]}. ${esc(o)}${k===q.a?' ✔':''}`).join('<br>')}${q.keyFromAI?'<br><span class="tag r">kunci dari AI, cek dulu</span>':''}</div>`).join('')+`<button class="btn" data-a="addpending">Tambahkan ke bank soal</button>`,'kiwi');
+  }catch(e){console.error(e);out.innerHTML=`<div class="banner">${AIERR} Kalau file PDF-nya besar, coba foto satu halaman saja.</div>`}
+ },
+ addpending:()=>{if(!window.PENDING)return;S.bank.push(...window.PENDING);save();$('#upres').innerHTML=win('Selesai',`${window.PENDING.length} soal masuk bank soal.`,'kiwi');window.PENDING=null},
+ export:()=>{const blob=new Blob([JSON.stringify({state:S,cache:CACHE},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='belajar-simak-toefl-data.json';a.click()},
+ importbtn:()=>$('#imp').click(),
+ resetall:async()=>{if(!confirm('Hapus semua data belajar? Ini tidak bisa dibatalkan.'))return;S=DEF();CACHE={materi:{},dict:{}};canSave=true;await Store.set('bsu-state',S);await Store.set('bsu-cache',CACHE);buildNav();document.body.classList.remove('side-closed');go('home')}
+};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]');if(!el||el.tagName==='SELECT'||el.tagName==='INPUT'&&el.type!=='checkbox')return;
+  const fn=ACT[el.dataset.a];if(!fn)return;
+  if(el.type==='checkbox'&&el.dataset.a==='manual')return;
+  Promise.resolve(fn(el.dataset,el,e)).catch(err=>console.error(err));
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset&&el.dataset.a==='manual'){ACT.manual(el.dataset,el);return}
+  if(el.id==='gs'){$('#gb').innerHTML=SUBJ[el.value].babs.map(b=>`<option>${esc(b)}</option>`).join('')}
+  if(el.id==='imp'&&el.files[0]){const r=new FileReader();r.onload=async()=>{try{const o=JSON.parse(r.result);S=Object.assign(DEF(),o.state);CACHE=Object.assign({materi:{},dict:{}},o.cache);await Store.set('bsu-state',S);await Store.set('bsu-cache',CACHE);$('#setres').innerHTML='<div class="banner">Data berhasil dipulihkan.</div>';go('home')}catch(err){$('#setres').innerHTML='<div class="banner">File tidak valid.</div>'}};r.readAsText(el.files[0])}
+});
+$('#openMenu').onclick=()=>setSidebar(true);
+
+/* =========================================================
+   MULAI
+   ========================================================= */
+async function init(){
+  S=DEF();CACHE={materi:{},dict:{}};
+  try{
+    const s=await Store.get('bsu-state');if(s)S=Object.assign(DEF(),s);
+    const c=await Store.get('bsu-cache');if(c)CACHE=Object.assign({materi:{},dict:{}},c);
+  }catch(e){console.error(e);loadFailed=true;canSave=false}
+  document.body.classList.toggle('side-closed',S.sidebar===false);
+  buildNav();go('home');
+}
+init();
+</script>
+</body>
+</html>
